@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Noto_Serif_Devanagari } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import BottomNav from "@/components/BottomNav";
 
-const inter = Inter({ subsets: ["latin"] });
+const notoDevanagari = Noto_Serif_Devanagari({
+  subsets: ["devanagari", "latin"],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-devanagari',
+});
 
 export const metadata: Metadata = {
-  title: "SoulStore | Spiritual Products & More",
-  description: "Your one-stop destination for authentic spiritual products, pooja samagri, and divine idols.",
+  title: "बृज बही | Braj Bahi",
+  description: "India's first and most powerful Digital Teerth Register and Spiritual Heritage Platform.",
 };
 
 export default function RootLayout({
@@ -17,10 +21,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.className} pb-16 md:pb-0 min-h-screen bg-gray-50 flex flex-col`}>
+    <html lang="hi">
+      <body className={`${notoDevanagari.className} pb-16 md:pb-0 min-h-screen bg-parchment flex flex-col text-brij-black`}>
         <Header />
-        <main className="flex-grow max-w-7xl mx-auto w-full">
+        <main className="flex-grow max-w-md mx-auto w-full md:max-w-2xl lg:max-w-4xl shadow-2xl bg-parchment min-h-screen">
           {children}
         </main>
         <BottomNav />
